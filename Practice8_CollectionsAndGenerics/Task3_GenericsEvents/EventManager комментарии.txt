@@ -1,0 +1,63 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Task3_
+{
+    //Это объявление обобщённого(generic) класса, который работает с любым типом данных.
+    public class EventManager<T>
+    {
+        //<T> - Это обобщение(generics).
+
+        //Оно означает:
+
+        //«Этот класс работает с любым типом данных, который ты укажешь».
+
+        //Например:
+
+        //EventManager<string> — события со строками
+
+        //EventManager<int> — события с числами
+
+        //EventManager<Car> — события с объектами машин
+
+        //Это приватное, неизменяемое поле, которое хранит ссылку на объект события(IEvent<T>), которым управляет EventManager.
+        private readonly IEvent<T> eventHandler;
+        //readonly
+        //Поле можно установить только один раз — в конструкторе. После этого оно становится неизменяемым.
+
+        //Это важно, потому что:
+
+        //EventManager должен работать всегда с одним и тем же событием
+
+        //никто не должен подменить событие в процессе работы
+
+        //Это имя поля.
+
+        //Оно означает:
+
+        //«Обработчик события»
+        //или
+        //«Объект, который умеет запускать событие».
+
+        public EventManager(IEvent<T> eventHandler)
+        {
+            this.eventHandler = eventHandler;
+        }
+
+        public void RaiseEvent(T data)
+        {
+            Console.WriteLine("[LOG] Событие вызвано");
+            eventHandler.Trigger(data);
+            //eventHandler — это объект, который реализует интерфейс IEvent<T>
+
+            //Trigger(data) — метод, который запускает событие
+
+            //То есть:
+
+            //EventManager вызывает событие, а событие вызывает всех подписчиков.
+        }
+    }
+}

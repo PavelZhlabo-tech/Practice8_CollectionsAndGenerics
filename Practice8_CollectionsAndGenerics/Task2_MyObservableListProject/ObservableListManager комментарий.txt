@@ -1,0 +1,84 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Task2_
+{
+    public class ObservableListManager<T> where T : IComparable<T>
+        //Это ограничение на тип T в дженерик‑классе.
+
+        //Суть в одном предложении
+        //Класс ObservableListManager<T> может работать только с такими типами, которые
+        //умеют сравнивать себя с другими объектами того же типа.
+
+        //Чтобы внутри класса можно было делать такие вещи: сортировку, сравнение элементов, поиск по сравнению
+        //Это тип поля — твоя коллекция.
+
+        //<T> означает, что коллекция работает с любым типом.
+    {
+        private readonly MyObservableList<T> _list;
+
+        //Это ключевое слово означает:
+
+        //«Поле можно присвоить только один раз — в конструкторе.
+        //После этого менять его нельзя.»
+
+        //Зачем это нужно?
+
+        //Чтобы контроллер всегда работал с одной и той же коллекцией, которую ты передал в конструктор.
+
+        public ObservableListManager(MyObservableList<T> list)
+        {
+            _list = list;
+            //_list — приватное поле внутри класса(мы его разбирали)
+
+            //list — параметр, который пришёл в конструктор
+
+            _list.ItemAdded += OnItemAdded;
+            //Это подписка на событие.
+
+            //Это означает, что «Когда в коллекцию добавят элемент — вызови метод OnItemAdded.»
+
+            _list.ItemRemoved += OnItemRemoved;
+        }
+
+        private void OnItemAdded(T item)
+        {
+            Console.WriteLine($"[LOG] Добавлен элемент: {item}");
+        }
+
+        private void OnItemRemoved(T item)
+        {
+            Console.WriteLine($"[LOG] Удалён элемент: {item}");
+        }
+
+        // Пример бизнес-логики
+        //AddUnique — это метод, который добавляет элемент только если его ещё нет в коллекции.
+        //Логика:
+
+        //_list.IndexOf(item) ищет элемент в коллекции.
+
+        //Если элемент не найден, метод возвращает -1.
+
+        //Тогда выполняется _list.Add(item).
+
+        //То есть:
+
+        //«Добавь элемент, но только если он уникальный».
+        public void AddUnique(T item)
+        {
+            if (_list.IndexOf(item) == -1) //индекс элемента, если он найден
+
+            //-1, если элемента нет
+                _list.Add(item);
+        }
+
+        public void SortList()
+        {
+            _list.Sort();
+            Console.WriteLine("[LOG] Список отсортирован");
+        }
+    }
+}

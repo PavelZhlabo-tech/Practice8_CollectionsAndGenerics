@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Task1_StructuredExceptionHandling", "..\Practice7_ExceptionHandling\Task1_StructuredExceptionHandling\Task1_StructuredExceptionHandling.csproj", "{43E429D4-4096-396E-9826-9C0A5CF0454C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Task2_InnerExceptions", "..\Practice7_ExceptionHandling\Task2_InnerExceptions\Task2_InnerExceptions.csproj", "{2DD9EE3C-A9ED-2A95-F7CA-7D5C8C0CC9AB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Task3_BatteryCheck", "..\Practice7_ExceptionHandling\Task3_BatteryCheck\Task3_BatteryCheck.csproj", "{E6EBFF92-FB4F-D2D4-BE32-FC46EF508F80}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{43E429D4-4096-396E-9826-9C0A5CF0454C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43E429D4-4096-396E-9826-9C0A5CF0454C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43E429D4-4096-396E-9826-9C0A5CF0454C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43E429D4-4096-396E-9826-9C0A5CF0454C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2DD9EE3C-A9ED-2A95-F7CA-7D5C8C0CC9AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2DD9EE3C-A9ED-2A95-F7CA-7D5C8C0CC9AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2DD9EE3C-A9ED-2A95-F7CA-7D5C8C0CC9AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2DD9EE3C-A9ED-2A95-F7CA-7D5C8C0CC9AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E6EBFF92-FB4F-D2D4-BE32-FC46EF508F80}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E6EBFF92-FB4F-D2D4-BE32-FC46EF508F80}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E6EBFF92-FB4F-D2D4-BE32-FC46EF508F80}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E6EBFF92-FB4F-D2D4-BE32-FC46EF508F80}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2ABAED90-5953-43FC-AA45-73C1AA0D0167}
+	EndGlobalSection
+EndGlobal
